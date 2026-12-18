@@ -120,18 +120,9 @@ a:hover { text-decoration-color: currentColor; }
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
-  transition: border-color .25s ease, transform .35s cubic-bezier(.3, .9, .3, 1);
+  transition: border-color .25s ease;
 }
 .nav.is-stuck { border-bottom-color: var(--rule); }
-/* ao descer, a barra se recolhe e deixa à vista só o fio de leitura (2 px);
-   ao subir, ela volta. Com o foco do teclado dentro dela, fica sempre à vista */
-.nav.is-hidden { transform: translateY(calc(-100% + 2px)); }
-.nav:focus-within { transform: none; }
-/* no computador sobra altura de tela: a barra, com os atalhos, fica sempre
-   fixa. O recolher ao descer vale só para tablet e celular */
-@media (min-width: 1001px) {
-  .nav.is-hidden { transform: none; }
-}
 .nav__in { display: flex; align-items: center; gap: 1.2rem; min-height: var(--nav-h); }
 .nav__brand {
   display: inline-flex; align-items: center; gap: .6rem;
