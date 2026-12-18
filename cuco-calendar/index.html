@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cuco Calendar · Tiemy Higa</title>
+<meta name="description" content="Estudo de caso do Cuco Calendar, meu TFG na FAU USP: um app de calendário e tarefas que reúne as agendas do Google, da Microsoft e da Apple, construído com entrevistas, testes de usabilidade e SUS 90,2.">
+<meta name="color-scheme" content="light">
+<meta name="robots" content="noindex, follow">
+
+<meta property="og:type" content="article">
+<meta property="og:title" content="Cuco Calendar · Tiemy Higa">
+<meta property="og:description" content="Do TFG na FAU USP a um app no ar: pesquisa, marca, design system e testes de usabilidade.">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tiemyhiga.com/cuco-calendar/">
+<meta property="og:image" content="https://tiemyhiga.com/cuco-calendar/img/cuco-computador.jpg">
+<link rel="canonical" href="https://tiemyhiga.com/cuco-calendar/">
+
+<link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600;700&display=swap">
+<link rel="stylesheet" href="../assets/css/styles.css">
+<!-- Só o que esta página tem de diferente da do mobiliário: os números em
+     destaque, a imagem larga e a tabela de antes e depois dos testes. -->
+<style>
+  .shots--wide { grid-template-columns: minmax(0, 1fr); }
+  .nums {
+    display: grid; gap: 1px;
+    grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    background: var(--rule); border: 1px solid var(--rule);
+    margin: 0 0 clamp(2.2rem, 5vw, 3.2rem);
+  }
+  .nums div { background: var(--paper); padding: 1.15rem 1.25rem 1.3rem; }
+  .nums b {
+    display: block; margin-bottom: .5rem;
+    font-size: clamp(2rem, 4.4vw, 2.8rem); font-weight: 600; line-height: 1;
+    letter-spacing: -.02em; color: var(--crimson); font-variant-numeric: tabular-nums;
+  }
+  .nums span { display: block; font-size: var(--t-small); line-height: 1.42; color: var(--ink-mid); }
+  .fixes { width: 100%; border-collapse: collapse; font-size: var(--t-small); line-height: 1.45; margin: 0 0 clamp(2.2rem, 5vw, 3.2rem); }
+  .fixes th {
+    text-align: left; vertical-align: bottom; padding: 0 1rem .6rem 0;
+    font-size: var(--t-label); font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--ink-soft); border-bottom: 1px solid var(--ink);
+  }
+  .fixes td { vertical-align: top; padding: .85rem 1rem .9rem 0; border-bottom: 1px solid var(--rule); }
+  .fixes td:first-child { color: var(--ink-mid); width: 46%; }
+  /* a seta vem da fonte do sistema: a Jost não tem →, e a Futura instalada em
+     alguns computadores, que vem logo depois na lista, desenha esse caractere em branco */
+  .fixes td:last-child::before {
+    content: '→ '; color: var(--crimson); font-weight: 600;
+    font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif;
+  }
+  .cols + .shots, .nums + .cols, .cols + .fixes { margin-top: clamp(2rem, 5vw, 3rem); }
+  /* as fotos do prêmio, uma em pé (3:4) e a oficial bem deitada (1200×630): as
+     colunas seguem a proporção de cada foto, para as duas terem a mesma altura */
+  .shots--pair { grid-template-columns: .75fr 1.905fr; }
+  .shots--pair .shot img { object-fit: cover; }
+  .shots--pair .shot:first-child img { aspect-ratio: 3 / 4; }
+  .shots--pair .shot:last-child img { aspect-ratio: 1200 / 630; }
+  /* o crédito da foto fica numa linha própria, em caixa normal */
+  .shot__credit { display: block; margin-top: .3rem; text-transform: none; letter-spacing: .02em; }
+  @media (max-width: 640px) {
+    .shots--pair { grid-template-columns: minmax(0, 1fr); }
+    .fixes, .fixes tbody, .fixes tr, .fixes td { display: block; width: auto; }
+    .fixes thead { display: none; }
+    .fixes tr { border-bottom: 1px solid var(--rule); padding: .8rem 0; }
+    .fixes td { border: 0; padding: .15rem 0; }
+    .fixes td:first-child { width: auto; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip" href="#conteudo" data-i18n="nav.skip">Pular para o conteúdo</a>
+
+<div class="corner corner--tl" aria-hidden="true"><i></i><i></i></div>
+<div class="corner corner--br" aria-hidden="true"><i></i><i></i></div>
+
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a class="nav__brand" href="/">
+      <span class="nav__mark" aria-hidden="true"><i></i><i></i></span>
+      <span>Tiemy Higa</span>
+    </a>
+
+    <div class="nav__end">
+      <div class="lang" data-lang-switch>
+        <button type="button" class="lang__btn" data-lang-toggle aria-expanded="false" aria-haspopup="true"
+                data-i18n-attr="aria-label:nav.langLabel">
+          <svg viewBox="0 0 16 16" width="15" height="15" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.1">
+            <circle cx="8" cy="8" r="6.4"/><path d="M1.6 8h12.8M8 1.6c1.7 1.8 2.6 4 2.6 6.4S9.7 12.6 8 14.4C6.3 12.6 5.4 10.4 5.4 8S6.3 3.4 8 1.6Z"/>
+          </svg>
+          <span data-lang-current>PT</span>
+        </button>
+        <ul class="lang__menu" role="menu" hidden>
+          <li><button type="button" role="menuitemradio" aria-checked="true" data-lang-option="pt-BR">Português&nbsp;(BR)</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-lang-option="en-US">English&nbsp;(US)</button></li>
+          <li><button type="button" role="menuitemradio" aria-checked="false" data-lang-option="es-419">Español&nbsp;(LatAm)</button></li>
+        </ul>
+      </div>
+
+      <a class="btn btn--sm btn--ghost" href="/" data-i18n="cc.back">Voltar para o início</a>
+    </div>
+  </div>
+</header>
+
+<main id="conteudo">
+
+  <!-- ══════════════════════════════════════════════════════════════ abertura -->
+  <section class="hero hero--proj">
+    <div class="wrap">
+      <p class="eyebrow" data-i18n="cc.eyebrow">Produto digital · TFG FAU USP, 2026</p>
+
+      <h1 class="proj__name">Cuco Calendar</h1>
+
+      <p class="hero__lead" data-i18n="cc.lead">
+        Um app de calendário e tarefas que reúne numa só tela as agendas do Google, da Microsoft
+        e da Apple, sem conta nova e sem migrar nada. Nasceu de uma dor minha, virou meu
+        Trabalho Final de Graduação na FAU USP e hoje está no ar, construído com pesquisa e
+        teste de usabilidade a cada versão.
+      </p>
+
+      <dl class="stamp">
+        <div><dt data-i18n="cc.k1">Tipo</dt><dd data-i18n="cc.v1">Calendário e tarefas · web, celular e computador</dd></div>
+        <div><dt data-i18n="cc.k2">Meu papel</dt><dd data-i18n="cc.v2">Pesquisa, UX e interface, marca e design system</dd></div>
+        <div><dt data-i18n="cc.k3">Pesquisa</dt><dd data-i18n="cc.v3">20 entrevistas, 2 rodadas de teste e 28 respostas ao SUS</dd></div>
+        <div><dt data-i18n="cc.k4">Situação</dt><dd data-i18n="cc.v4">No ar · 707 pessoas cadastradas até novembro de 2026</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <section class="band band--alt">
+    <div class="wrap">
+      <div class="shots shots--wide reveal">
+        <figure class="shot">
+          <img src="img/cuco-computador.jpg" width="1400" height="884"
+               alt="O Cuco no computador: a semana com a ficha do evento aberta" data-i18n-attr="alt:cc.a.desk">
+          <figcaption data-i18n="cc.c.desk">O Cuco hoje no computador</figcaption>
+        </figure>
+      </div>
+      <div class="shots shots--wide reveal">
+        <figure class="shot">
+          <img src="img/cuco-celular.jpg" width="1400" height="759" loading="lazy"
+               alt="O Cuco no celular: dia, semana, mês e ficha do evento" data-i18n-attr="alt:cc.a.mobile">
+          <figcaption data-i18n="cc.c.mobile">E no celular: dia, semana, mês e ficha do evento</figcaption>
+        </figure>
+      </div>
+      <p class="links">
+        <a href="https://cuco.com.vc/" target="_blank" rel="noopener">cuco.com.vc ↗</a>
+        <a href="https://cuco.com.vc/app/calendar" target="_blank" rel="noopener" data-i18n="cc.webapp">Usar no navegador ↗</a>
+      </p>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════════════════ o problema -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">01</span>
+        <h2 class="sechead__title" data-i18n="cc.s1">O problema</h2>
+        <p class="sechead__note" data-i18n="cc.s1note">Uma dor pessoal que virou pergunta de pesquisa.</p>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <p class="lead" data-i18n="cc.p1a">
+            Eu administrava quatro contas de e-mail ao mesmo tempo: coletivo, faculdade, pessoal
+            e trabalho. Cada uma vivia num ecossistema, iCloud, Google ou Outlook, e eles quase não
+            conversam. Para ver todos os compromissos, era preciso abrir o app certo de cada conta.
+          </p>
+          <p data-i18n="cc.p1b">
+            Comecei pelo design autobiográfico: projetar para a própria dor e aprender com o uso.
+            A pergunta seguinte era se a dor também era de outras pessoas.
+          </p>
+        </div>
+        <aside class="cols__side">
+          <h3 class="minihead" data-i18n="cc.p1side">O que as entrevistas confirmaram</h3>
+          <ul class="ticks">
+            <li data-i18n="cc.p1t1">16 de 20 pessoas recebiam compromissos em mais de uma conta</li>
+            <li data-i18n="cc.p1t2">Google na rotina de 19 das 20</li>
+            <li data-i18n="cc.p1t3">As dores aparecem nas bordas: fuso horário, viagens e evento de dia inteiro que não bloqueia a agenda</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="shots shots--wide reveal">
+        <figure class="shot">
+          <img src="img/processo-triplo-diamante.jpg" width="1400" height="598" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.process">O processo em Triplo Diamante: entender o problema, prova de conceito e prova de valor</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════════════════ pesquisa -->
+  <section class="band band--alt">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">02</span>
+        <h2 class="sechead__title" data-i18n="cc.s2">Pesquisa</h2>
+        <p class="sechead__note" data-i18n="cc.s2note">Entrevistas, benchmark e síntese em personas e jornada.</p>
+      </div>
+
+      <div class="nums reveal">
+        <div><b>20</b><span data-i18n="cc.n.interviews">entrevistas semiestruturadas, de 8 a 18 de setembro de 2026</span></div>
+        <div><b data-i18n="cc.nb.accounts">16 de 20</b><span data-i18n="cc.n.accounts">recebiam compromissos em mais de uma conta</span></div>
+        <div><b>4</b><span data-i18n="cc.n.personas">personas que sintetizam as entrevistas</span></div>
+        <div><b>4</b><span data-i18n="cc.n.bench">ferramentas de agenda analisadas no benchmark</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <p data-i18n="cc.p2a">
+            O roteiro foi montado em camadas, de objetivos a hipóteses e só então a perguntas
+            abertas, para não sugerir respostas. Do benchmark vieram padrões que as pessoas já
+            conhecem, como a grade da semana e as cores dos eventos, e ideias como juntar contas
+            numa tela, usar pelo teclado e conectar também as agendas do trabalho.
+          </p>
+        </div>
+        <aside class="cols__side">
+          <h3 class="minihead" data-i18n="cc.p2side">O que as entrevistas mostraram</h3>
+          <ul class="ticks">
+            <li data-i18n="cc.p2t1">O maior medo de trocar de ferramenta é perder o histórico. Por isso o Cuco entra com a conta que a pessoa já tem e não migra nada</li>
+            <li data-i18n="cc.p2t2">A cor é a forma comum de organizar: quem tinha sistema próprio usava cores, mas quase ninguém criava agendas separadas</li>
+            <li data-i18n="cc.p2t3">Para algumas pessoas, a agenda é memória externa: anotar tudo reduz a ansiedade</li>
+            <li data-i18n="cc.p2t4">Uma hipótese caiu: só 4 das 20 pessoas montavam sistemas próprios de organização</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/personas-lia-rafa.jpg" width="1400" height="1220" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.p1">Personas Lia e Rafa</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/personas-bia-caio.jpg" width="1400" height="1220" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.p2">Personas Bia e Caio</figcaption>
+        </figure>
+      </div>
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/jornada-bia.jpg" width="1400" height="805" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.journey">A jornada da Bia, antes e depois do Cuco</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/jornada-voz.jpg" width="1400" height="1053" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.voice">Zoom na etapa 2: três eventos por voz, sem abrir o app</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ estratégia e escopo -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">03</span>
+        <h2 class="sechead__title" data-i18n="cc.s3">Estratégia e escopo</h2>
+        <p class="sechead__note" data-i18n="cc.s3note">Cinco decisões e 23 requisitos, lidos pelo modelo de Kano.</p>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <ul class="ticks">
+            <li data-i18n="cc.p3t1">Ver juntas as agendas de ecossistemas diferentes, sem migrar e sem perder o histórico</li>
+            <li data-i18n="cc.p3t2">Usar a cor como linguagem principal</li>
+            <li data-i18n="cc.p3t3">Tratar o calendário como memória externa</li>
+            <li data-i18n="cc.p3t4">Criar eventos rápido, por voz ou pelo widget, sem abrir o app</li>
+            <li data-i18n="cc.p3t5">Lidar bem com fusos e viagens</li>
+          </ul>
+          <p data-i18n="cc.p3a">
+            Os requisitos foram organizados depois, com o app pronto: 15 imprescindíveis e 8
+            desejáveis, cada um justificado por entrevistas ou testes. Todos estão na versão
+            atual. A leitura pelo modelo de Kano foi qualitativa, sem questionário.
+          </p>
+        </div>
+      </div>
+
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/requisitos-kano.jpg" width="1400" height="783" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.kano">Os requisitos no modelo de Kano: básicos, de desempenho e atrativos</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/fluxo-voz.jpg" width="1400" height="1501" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.flow">Fluxo da criação por voz: computador, app no celular e widget</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════ marca e design system -->
+  <section class="band band--alt">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">04</span>
+        <h2 class="sechead__title" data-i18n="cc.s4">Marca e design system</h2>
+        <p class="sechead__note" data-i18n="cc.s4note">Uma identidade que passa calma e um sistema desenhado junto com o código.</p>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <p data-i18n="cc.p4a">
+            O nome veio do relógio cuco, que faz o que uma agenda faz: o passarinho sai e canta a hora.
+            O símbolo escreve CU/CO com quatro círculos num grid de 2 por 2. Empilhado, vira ícone,
+            favicon e avatar sem adaptação.
+          </p>
+          <p data-i18n="cc.p4b">
+            As cores vieram do próprio pássaro: o laranja do bico, o verde floresta do habitat e o
+            grafite como base. Medi 12 pares de cor pela WCAG 2.2. Texto branco sobre laranja reprova,
+            com 2,4:1, por isso todo botão laranja tem texto grafite, com 7,8:1.
+          </p>
+          <p data-i18n="cc.p4c">
+            O design system foi desenhado no Figma enquanto o desenvolvedor parceiro programava
+            o app, para que design e código não se bloqueassem. Foram 13 versões até a atual,
+            com quatro modos de cor (claro, escuro e alto contraste de cada um) e três
+            princípios: denso, limpo e rápido.
+          </p>
+        </div>
+      </div>
+
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/simbolo-etapas.jpg" width="1400" height="688" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.symbol">Do traço ao símbolo, em onze etapas</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/simbolo-versoes.jpg" width="1400" height="563" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.versions">Versões do símbolo e ícones por plataforma</figcaption>
+        </figure>
+      </div>
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/paleta.jpg" width="1400" height="657" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.palette">Paleta e proporção 60-30-10 nos modos claro e escuro</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/tokens.jpg" width="1400" height="704" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.tokens">Tokens de espaço, cantos, bordas e sombras</figcaption>
+        </figure>
+      </div>
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/ficha-evento.jpg" width="1400" height="1418" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.card">A ficha do evento e suas peças</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/evolucao-entrada.jpg" width="1400" height="860" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.login">A tela de entrada em três versões, da estaca zero à identidade aplicada</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════════════════════════════════════════ testes de usabilidade -->
+  <section class="band">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">05</span>
+        <h2 class="sechead__title" data-i18n="cc.s5">Testes de usabilidade</h2>
+        <p class="sechead__note" data-i18n="cc.s5note">Um teste piloto com o protótipo, 9 sessões com o app publicado e um questionário dentro do próprio app.</p>
+      </div>
+
+      <div class="nums reveal">
+        <div><b data-i18n="cc.nb.tasks">93,3%</b><span data-i18n="cc.n.tasks">das tarefas concluídas no teste final: 84 de 90, 5 delas com ajuda</span></div>
+        <div><b data-i18n="cc.nb.asq">4,67</b><span data-i18n="cc.n.asq">de nota média, de 1 a 5, para tempo, facilidade e informação</span></div>
+        <div><b data-i18n="cc.nb.sus">90,2</b><span data-i18n="cc.n.sus">no SUS, com 28 respostas no app; a referência de mercado é 68</span></div>
+        <div><b>12</b><span data-i18n="cc.n.fixes">ajustes feitos entre as sessões, a partir do que travou</span></div>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <p class="lead" data-i18n="cc.p5a">
+            Um teste piloto presencial, com uma pessoa e o protótipo inicial, revelou 9 bugs
+            técnicos, 6 de usabilidade, 4 melhorias e 1 necessidade. O que dava foi corrigido
+            antes da rodada principal.
+          </p>
+          <p data-i18n="cc.p5b">
+            O teste final foi remoto e moderado, com 9 sessões completas entre 13 e 28 de outubro
+            de 2026. Cada pessoa fez 10 tarefas com nome de situação, como "Seu chefe está em Bangkok"
+            e "Fale e pronto", pensando em voz alta, e deu notas de 1 a 5 a cada uma.
+          </p>
+        </div>
+        <aside class="cols__side">
+          <h3 class="minihead" data-i18n="cc.p5side">O que os testes mostraram</h3>
+          <ul class="ticks">
+            <li data-i18n="cc.p5t1">A voz foi o recurso mais elogiado: criar três eventos falando teve a maior nota, 4,96</li>
+            <li data-i18n="cc.p5t2">Fuso horário foi a parte mais difícil, com nota 4,00: quatro pessoas demoraram a achar onde adicionar um fuso</li>
+            <li data-i18n="cc.p5t3">Sem botão de salvar, quatro pessoas ficaram em dúvida se o evento tinha sido guardado</li>
+            <li data-i18n="cc.p5t4">Alguns rótulos foram lidos de outro jeito: uma pessoa entendeu "Vídeo" como vídeo para assistir; outra, o Pix como pagar, e não cobrar</li>
+          </ul>
+        </aside>
+      </div>
+
+      <div class="shots shots--2 reveal">
+        <figure class="shot">
+          <img src="img/teste-resultados.jpg" width="1400" height="1040" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.results">Resultados gerais do teste final, tarefa por tarefa</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/onde-travaram.jpg" width="1400" height="1053" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.stuck">Onde as pessoas travaram, nas 9 sessões</figcaption>
+        </figure>
+      </div>
+
+      <h3 class="minihead" data-i18n="cc.fx.title">O que travou e o que mudou</h3>
+      <table class="fixes">
+        <thead>
+          <tr><th data-i18n="cc.fx.h1">Problema observado</th><th data-i18n="cc.fx.h2">O que mudou</th></tr>
+        </thead>
+        <tbody>
+          <tr><td data-i18n="cc.fx.1a">O link para baixar o app aparecia pouco no site</td><td data-i18n="cc.fx.1b">"Conecte sua agenda" ganhou destaque, com os selos das lojas e cabeçalho fixo</td></tr>
+          <tr><td data-i18n="cc.fx.2a">A conexão com o Google falhou na primeira tentativa em 4 sessões; em 2, faltou liberar a agenda</td><td data-i18n="cc.fx.2b">Quem entra sem liberar a agenda vê um aviso que explica o problema, com "Tentar de novo"</td></tr>
+          <tr><td data-i18n="cc.fx.3a">Quatro pessoas demoraram a achar onde adicionar um fuso, e uma não associou "GMT" a fuso</td><td data-i18n="cc.fx.3b">O "+" foi para o lado do fuso principal, e "GMT-3" virou "Brasília"</td></tr>
+          <tr><td data-i18n="cc.fx.4a">O botão da ideia de presente abria o Pix, em 4 sessões</td><td data-i18n="cc.fx.4b">O aniversário ficou sem Pix, e as ideias de presente foram para as notas</td></tr>
+          <tr><td data-i18n="cc.fx.5a">Entrar na chamada não era fácil</td><td data-i18n="cc.fx.5b">O botão de entrar no Meet, Zoom ou Teams foi para dentro do campo de vídeo</td></tr>
+          <tr><td data-i18n="cc.fx.6a">O painel da direita ficava vazio, sem dica</td><td data-i18n="cc.fx.6b">O painel vazio passou a ensinar a clicar e arrastar na grade para criar um evento</td></tr>
+        </tbody>
+      </table>
+
+      <div class="shots shots--wide reveal">
+        <figure class="shot">
+          <img src="img/sus-28-notas.jpg" width="1400" height="414" alt="" loading="lazy">
+          <figcaption data-i18n="cc.c.sus">As 28 notas do SUS, com a referência de mercado (68) e a média do Cuco (90,2)</figcaption>
+        </figure>
+      </div>
+      <p class="note" data-i18n="cc.p5c">
+        O SUS aparecia dentro do app só a partir do terceiro dia de uso, para ouvir quem já tinha
+        usado de verdade. Das 28 respostas, 18 ficaram na faixa excelente e nenhuma abaixo de 50.
+      </p>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════════════════════ resultado -->
+  <section class="band band--alt">
+    <div class="wrap">
+      <div class="sechead">
+        <span class="sechead__num">06</span>
+        <h2 class="sechead__title" data-i18n="cc.s6">Resultado</h2>
+      </div>
+
+      <div class="cols">
+        <div class="cols__main">
+          <p class="lead" data-i18n="cc.p6a">
+            Do rascunho a um app publicado: no navegador sem instalar, na App Store, no Google Play,
+            na Microsoft Store e no Ubuntu, com a mesma conta e as mesmas agendas em tudo. Até 16 de
+            novembro de 2026, 707 pessoas se cadastraram.
+          </p>
+          <p data-i18n="cc.p6b">
+            O Cuco ficou em 3º lugar no Prêmio USP de Empreendedorismo 2026, na categoria
+            Graduação. Hoje sigo construindo o app na Serinus. No horizonte estão avisos
+            graduados pela importância do compromisso e a criação de eventos a partir de uma
+            imagem.
+          </p>
+          <p class="note" data-i18n="cc.p6c">
+            TFG apresentado à FAU USP para o título de bacharel em Arquitetura e Urbanismo, 2026.
+            Orientação: Profa. Dra. Camila D'Ottaviano. Coorientação: Profa. Dra. Fernanda Faust.
+          </p>
+          <p class="links">
+            <a href="https://cuco.com.vc/" target="_blank" rel="noopener">cuco.com.vc ↗</a>
+            <a href="https://cuco.com.vc/app/calendar" target="_blank" rel="noopener" data-i18n="cc.webapp">Usar no navegador ↗</a>
+            <a href="https://jornal.usp.br/institucional/premio-reconhece-startups-de-impacto-social-e-ambiental-criadas-por-alunos-da-usp/" target="_blank" rel="noopener">Jornal da USP ↗</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="shots shots--pair reveal">
+        <figure class="shot">
+          <img src="img/premio-usp-certificado.jpg" width="960" height="1280" loading="lazy"
+               alt="Tiemy sentada numa escada, sorrindo para o certificado do 3º lugar do Cuco Calendar no Prêmio USP de Empreendedorismo"
+               data-i18n-attr="alt:cc.a.cert">
+          <figcaption data-i18n="cc.c.cert">O certificado: 3º lugar na categoria Graduação</figcaption>
+        </figure>
+        <figure class="shot">
+          <img src="img/premio-usp-entrega.jpg" width="1200" height="630" loading="lazy"
+               alt="Foto oficial da entrega: as pessoas premiadas, com os certificados, diante do telão da Semana Global do Empreendedorismo na USP. Tiemy é a segunda da esquerda para a direita."
+               data-i18n-attr="alt:cc.a.group">
+          <figcaption><span data-i18n="cc.c.group">Na entrega, com as outras startups premiadas</span>
+            <span class="shot__credit" data-i18n="cc.c.groupCredit">Foto: Cecília Bastos/USP Imagens · Jornal da USP</span></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap">
+      <a class="btn" href="/#projetos" data-i18n="cc.footBack">Ver os outros projetos</a>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <p>© <span id="year">2026</span> Tiemy Higa</p>
+  </div>
+</footer>
+
+<!-- O ?v= força o navegador a buscar a versão nova (o Cloudflare deixa CSS e
+     JS em cache por 4 h). Ao mudar i18n.js ou projeto-i18n.js, troque aqui. -->
+<script src="../assets/js/i18n.js?v=2026-12-18"></script>
+<script src="projeto-i18n.js?v=2026-12-18"></script>
+<script src="../assets/js/main.js"></script>
+</body>
+</html>

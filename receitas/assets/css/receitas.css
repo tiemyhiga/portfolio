@@ -624,6 +624,9 @@ a:hover { text-decoration-color: currentColor; }
 .rcard p { font-size: var(--t-small); color: var(--ink-mid); margin-bottom: 1rem; }
 .rcard .hand { position: absolute; right: 1.2rem; top: 3.2rem; transform: rotate(-6deg); font-size: 1.6rem; }
 .rcard__go { margin-top: auto; font-size: var(--t-small); font-weight: 500; color: var(--crimson-ink); }
+/* a seta vem da fonte do sistema: a Jost não tem →, e a Futura instalada em
+   alguns computadores, que vem logo depois na lista, desenha esse caractere em branco */
+.seta { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
 .rcard--soon { border-style: dashed; border-color: var(--ink-soft); display: grid; place-items: center; text-align: center; min-height: 300px; }
 .rcard--soon:hover { transform: none; box-shadow: none; }
 .rcard--soon .hand { position: static; display: block; transform: rotate(-3deg); font-size: 2rem; color: var(--ink-soft); }

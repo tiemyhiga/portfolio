@@ -36,7 +36,7 @@
 
     'hero.eyebrow': 'Designer de produto e de serviço · Campinas, Brasil',
     'hero.lead':
-      'Designer que cria experiências digitais acessíveis e centradas no ser humano. Liderei projetos, desenvolvi produtos do zero e comuniquei ideias entre equipes multidisciplinares.',
+      'Arquiteta e urbanista de formação pela FAU USP, designer de profissão. Crio experiências digitais acessíveis e centradas no ser humano. Liderei projetos, desenvolvi produtos do zero e comuniquei ideias entre equipes multidisciplinares.',
     'hero.ctaPrimary': 'Ver os projetos',
     'hero.ctaSecondary': 'Falar comigo',
     'hero.photoAlt': 'Retrato de Tiemy Higa',
@@ -45,10 +45,10 @@
     'stamp.now.v': 'Fundadora, Head of Design e CEO · Serinus Tecnologia',
     'stamp.build.k': 'Construindo',
     'stamp.build.v': 'Cuco Calendar',
-    'stamp.also.k': 'Também',
-    'stamp.also.v': 'Product Owner e Product Designer · Residência Tecnológica em Saúde Digital',
     'stamp.edu.k': 'Formação',
-    'stamp.edu.v': 'Arquitetura, Urbanismo e Design · FAU USP',
+    'stamp.edu.v': 'Arquiteta e urbanista · FAU USP, 2026',
+    'stamp.xchg.k': 'Intercâmbio',
+    'stamp.xchg.v': 'Design · CIDI UNAM, Cidade do México',
     'stamp.lang.k': 'Idiomas',
     'stamp.lang.v': 'Português, inglês e espanhol',
 
@@ -56,7 +56,7 @@
     'perfil.p1':
       'Trabalho com experiências digitais acessíveis e centradas em quem usa. Gosto de estratégia de produto e de problemas reais: os que aparecem quando alguém tenta fazer uma coisa simples e não consegue.',
     'perfil.p2':
-      'Meu percurso é de campo. Presidi uma empresa júnior e fundei o setor comercial dela. Trabalhei com sucesso do cliente e educação numa empresa de software. Abri a minha própria empresa de tecnologia, onde sou CEO e Head of Design. Também sou Product Owner e Product Designer numa residência em saúde digital.',
+      'Sou arquiteta e urbanista formada pela FAU USP, com um ano de intercâmbio em design no CIDI UNAM, na Cidade do México. Meu percurso é de campo. Presidi uma empresa júnior e fundei o setor comercial dela. Trabalhei com sucesso do cliente e educação numa empresa de software. Abri a minha própria empresa de tecnologia, onde sou CEO e Head of Design. Em 2026, também fui Product Owner e Product Designer numa residência em saúde digital.',
     'perfil.p3':
       'Estudo como o design molda comportamento e percepção. Na prática, isso vira pesquisa com usuário, fluxo desenhado antes da tela, design system que aguenta o time crescer e métrica que diz se a decisão foi boa.',
     'perfil.doing.title': 'Do que eu cuido',
@@ -76,11 +76,11 @@
     'traj.1.body':
       'Montei a empresa e o time do zero absoluto. Respondo pela direção, pelas contas e pelo produto. Formei as equipes de design, produto e marketing, e desenho a experiência e a interface do que a gente constrói. O primeiro produto foi o Papagaio.Bot. Depois de descontinuá-lo, pivotamos: hoje a Serinus constrói o Cuco Calendar.',
 
-    'traj.2.when': 'Desde 2026',
+    'traj.2.when': '2026',
     'traj.2.title': 'Product Owner e Product Designer · Residência Tecnológica em Saúde Digital',
     'traj.2.where': 'InovaUSP e Samsung Ocean · híbrido, São Paulo',
     'traj.2.body':
-      'Programa de seis meses para desenvolver soluções digitais para a saúde, com imersão em ambientes reais de atendimento. Estou na squad de um aplicativo de gestão da saúde da família, em parceria com FAPESP e SUS. Cuido do design system, das entrevistas e dos testes de usabilidade que embasam a interface.',
+      'Programa de seis meses para desenvolver soluções digitais para a saúde, com imersão em ambientes reais de atendimento. Fiz parte da squad de um aplicativo de gestão da saúde da família, em parceria com FAPESP e SUS. Cuidei do design system, das entrevistas e dos testes de usabilidade que embasaram a interface.',
 
     'traj.3.when': '2024 a 2025',
     'traj.3.title': 'Intercâmbio em Design · CIDI UNAM',
@@ -109,7 +109,6 @@
     'meta.scope': 'Escopo',
 
     'label.did': 'O que eu fiz',
-    'label.inside': 'O que tem dentro',
     'label.platforms': 'Plataformas',
     'label.problem': 'O problema',
     'label.how': 'Como funciona',
@@ -119,8 +118,7 @@
     'label.team': 'Equipe',
     'label.brief': 'O pedido',
     'label.result': 'Resultado',
-    'label.pivot': 'O pivô',
-    'label.building': 'Como estamos construindo',
+    'label.research': 'Pesquisa e usabilidade',
     'label.led': 'O que eu liderei',
     'label.designed': 'O que eu desenhei',
     'label.ended': 'Como terminou',
@@ -132,20 +130,14 @@
     'p1.status': 'No ar',
     'p1.alt': 'Diagrama: várias contas de calendário convergindo para uma única grade semanal, com trilha de fusos horários e um link de disponibilidade abaixo.',
     'p1.lead':
-      'Um agregador de calendários. Reúne as agendas das contas Google, Microsoft (Outlook) e Apple que a pessoa escolhe conectar, e mostra tudo em uma tela só. É o produto que a Serinus constrói agora.',
-    'p1.pivot':
-      'O Papagaio.Bot não vingou. Em vez de insistir, encerramos e pivotamos. O Cuco nasceu dessa decisão e de uma lição concreta: no produto anterior passamos tempo demais construindo antes de descobrir que vender seria difícil.',
-    'p1.building':
-      'Discovery e construção acontecem juntos. Cada funcionalidade entra, é testada com usuário e é ajustada. Corrigimos bug e refinamos fluxo no mesmo ritmo em que o produto cresce. A pergunta "alguém quer isso?" vem antes de a tela ficar pronta.',
-    'p1.did.1': 'Experiência e interface do produto, do fluxo à tela final',
-    'p1.did.2': 'Identidade visual e design system aplicado ao app e ao site',
-    'p1.did.3': 'Landing page responsiva e as páginas secundárias',
-    'p1.did.4': 'Conteúdo de produto: redação de interface e material de divulgação',
-    'p1.in.1': 'Criar, editar e mover eventos de qualquer conta conectada',
-    'p1.in.2': 'Link de agendamento com horários livres calculados sobre todas as contas',
-    'p1.in.3': 'Vários fusos horários lado a lado',
-    'p1.in.4': 'Mostrar ou ocultar cada agenda, inclusive as compartilhadas',
-    'p1.in.5': 'Aniversários com a idade e cobrança por Pix',
+      'Um app de calendário e tarefas que reúne numa só tela as agendas do Google, da Microsoft (Outlook) e da Apple, sem conta nova e sem migrar nada. Nasceu de uma dor minha, virou meu TFG na FAU USP e hoje é o produto que a Serinus constrói.',
+    'p1.research':
+      'Construído com quem usa, a cada versão: 20 entrevistas, um teste piloto e 9 sessões de teste de usabilidade moderado. No teste final, 93,3% das tarefas foram concluídas, e o SUS dentro do app chegou a 90,2, com 28 respostas.',
+    'p1.did.1': 'Pesquisa com usuário e testes de usabilidade',
+    'p1.did.2': 'Experiência, interface e design system do app',
+    'p1.did.3': 'Identidade visual, site e conteúdo de produto',
+    'p1.case': 'Ver o estudo de caso completo',
+    'p1.recog': '3º lugar no Prêmio USP de Empreendedorismo 2026, na categoria Graduação.',
     'p1.platforms': 'web, Windows, macOS, Linux, Android e iOS',
 
     'p2.role': 'Product Owner e Product Designer · Residência Tecnológica em Saúde Digital',
@@ -263,7 +255,8 @@
 
     'met.edu.title': 'Formação',
     'met.edu.1k': '2019 a 2026',
-    'met.edu.1': 'Arquitetura, Urbanismo e Design · FAU USP, São Paulo',
+    'met.edu.1': 'Bacharel em Arquitetura e Urbanismo · FAU USP, São Paulo',
+    'met.edu.tfg': 'TFG: Cuco Calendar',
     'met.edu.2k': '2024 a 2025',
     'met.edu.2': 'Intercâmbio em Design · CIDI UNAM, Cidade do México',
     'met.edu.3k': '2014 a 2016',
@@ -275,7 +268,7 @@
     'met.lang.es': 'Espanhol', 'met.lang.esv': 'Fluente',
 
     'met.recog.title': 'Reconhecimentos e participações',
-    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: vencedora na subcategoria de desenho de serviço e experiências',
+    'met.recog.usp': 'Prêmio USP de Empreendedorismo: 3º lugar com o Cuco Calendar, na categoria Graduação',    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: vencedora na subcategoria de desenho de serviço e experiências',
     'met.recog.2': 'Service Design Network: Young Talent Board, participação remota',
     'met.recog.3': 'ARQUISUR: coleta e desenvolvimento de dados de São Paulo',
     'met.recog.4': 'Instrutora do curso de Archicad para iniciantes na FAU USP',
@@ -309,7 +302,7 @@
 
     'hero.eyebrow': 'Product and service designer · Campinas, Brazil',
     'hero.lead':
-      'A designer who creates accessible digital experiences centred on the person using them. I have led projects, built products from zero and carried ideas across multidisciplinary teams.',
+      'Architect and urban planner by training, from FAU USP; designer by profession. I create accessible digital experiences centred on the person using them. I have led projects, built products from zero and carried ideas across multidisciplinary teams.',
     'hero.ctaPrimary': 'See the projects',
     'hero.ctaSecondary': 'Get in touch',
     'hero.photoAlt': 'Portrait of Tiemy Higa',
@@ -318,10 +311,10 @@
     'stamp.now.v': 'Founder, Head of Design and CEO · Serinus Tecnologia',
     'stamp.build.k': 'Building',
     'stamp.build.v': 'Cuco Calendar',
-    'stamp.also.k': 'Also',
-    'stamp.also.v': 'Product Owner and Product Designer · Digital Health Technology Residency',
-    'stamp.edu.k': 'Studying',
-    'stamp.edu.v': 'Architecture, Urbanism and Design · FAU USP',
+    'stamp.edu.k': 'Education',
+    'stamp.edu.v': 'Architect and urban planner · FAU USP, 2026',
+    'stamp.xchg.k': 'Exchange',
+    'stamp.xchg.v': 'Design · CIDI UNAM, Mexico City',
     'stamp.lang.k': 'Languages',
     'stamp.lang.v': 'Portuguese, English and Spanish',
 
@@ -329,7 +322,7 @@
     'perfil.p1':
       'I work on digital experiences that are accessible and built around the person using them. I like product strategy and real problems: the ones that show up when someone tries to do something simple and can’t.',
     'perfil.p2':
-      'My path has been hands on. I led a junior enterprise as president and founded its sales department. I worked in customer success and education at a software company. I opened my own technology company, where I am CEO and Head of Design. I am also Product Owner and Product Designer in a digital health residency.',
+      'I am an architect and urban planner, graduated from FAU USP, with a year-long design exchange at CIDI UNAM in Mexico City. My path has been hands on. I led a junior enterprise as president and founded its sales department. I worked in customer success and education at a software company. I opened my own technology company, where I am CEO and Head of Design. In 2026 I was also Product Owner and Product Designer in a digital health residency.',
     'perfil.p3':
       'I study how design shapes behaviour and perception. In practice that becomes user research, flows drawn before screens, a design system that survives the team growing, and metrics that tell you whether the call was right.',
     'perfil.doing.title': 'What I own',
@@ -349,11 +342,11 @@
     'traj.1.body':
       'I built the company and the team from absolute zero. I own the direction, the books and the product. I formed the design, product and marketing teams, and I design the experience and the interface of what we build. The first product was Papagaio.Bot. After shutting it down we pivoted: today Serinus builds Cuco Calendar.',
 
-    'traj.2.when': 'Since 2026',
+    'traj.2.when': '2026',
     'traj.2.title': 'Product Owner and Product Designer · Digital Health Technology Residency',
     'traj.2.where': 'InovaUSP and Samsung Ocean · hybrid, São Paulo',
     'traj.2.body':
-      'A programme of six months for building digital solutions in healthcare, with immersion in real care settings. I am on the squad of a family health management app, in partnership with FAPESP and the Brazilian public health system. I own the design system and the interviews and usability tests the interface rests on.',
+      'A programme of six months for building digital solutions in healthcare, with immersion in real care settings. I was on the squad of a family health management app, in partnership with FAPESP and the Brazilian public health system. I owned the design system and the interviews and usability tests the interface rested on.',
 
     'traj.3.when': '2024 to 2025',
     'traj.3.title': 'Design exchange · CIDI UNAM',
@@ -382,7 +375,6 @@
     'meta.scope': 'Scope',
 
     'label.did': 'What I did',
-    'label.inside': 'What it does',
     'label.platforms': 'Platforms',
     'label.problem': 'The problem',
     'label.how': 'How it works',
@@ -392,8 +384,7 @@
     'label.team': 'Team',
     'label.brief': 'The brief',
     'label.result': 'Result',
-    'label.pivot': 'The pivot',
-    'label.building': 'How we are building it',
+    'label.research': 'Research and usability',
     'label.led': 'What I led',
     'label.designed': 'What I designed',
     'label.ended': 'How it ended',
@@ -405,20 +396,14 @@
     'p1.status': 'Live',
     'p1.alt': 'Diagram: several calendar accounts converging into a single weekly grid, with a time zone rail and an availability link below.',
     'p1.lead':
-      'A calendar aggregator. It gathers the calendars from the Google, Microsoft (Outlook) and Apple accounts a person chooses to connect, and shows all of it on one screen. It is the product Serinus is building now.',
-    'p1.pivot':
-      'Papagaio.Bot did not take off. Rather than push harder, we shut it down and pivoted. Cuco came out of that decision and out of a concrete lesson: on the previous product we spent far too long building before finding out that selling would be hard.',
-    'p1.building':
-      'Discovery and building happen together. Every feature ships, gets tested with users and gets adjusted. We fix bugs and refine flows at the same pace the product grows. The question "does anyone want this?" comes before the screen is finished.',
-    'p1.did.1': 'Product experience and interface, from flow to final screen',
-    'p1.did.2': 'Visual identity and design system applied to the app and the site',
-    'p1.did.3': 'Responsive landing page and the secondary pages',
-    'p1.did.4': 'Product content: interface copy and launch material',
-    'p1.in.1': 'Create, edit and move events from any connected account',
-    'p1.in.2': 'A scheduling link with free slots calculated across every account',
-    'p1.in.3': 'Several time zones side by side',
-    'p1.in.4': 'Show or hide each calendar, shared ones included',
-    'p1.in.5': 'Birthdays with the age, and charging by Pix',
+      'A calendar and tasks app that brings Google, Microsoft (Outlook) and Apple calendars together on one screen, with no new account and nothing to migrate. It started with a problem of my own, became my graduation project at FAU USP and today it is the product Serinus builds.',
+    'p1.research':
+      'Built with the people who use it, version by version: 20 interviews, a pilot test and 9 moderated usability sessions. In the final test, 93.3% of tasks were completed, and the in-app SUS reached 90.2 from 28 responses.',
+    'p1.did.1': 'User research and usability testing',
+    'p1.did.2': 'Experience, interface and design system of the app',
+    'p1.did.3': 'Visual identity, website and product content',
+    'p1.case': 'See the full case study',
+    'p1.recog': '3rd place in the 2026 USP Entrepreneurship Award, in the undergraduate category.',
     'p1.platforms': 'web, Windows, macOS, Linux, Android and iOS',
 
     'p2.role': 'Product Owner and Product Designer · Digital Health Technology Residency',
@@ -536,7 +521,8 @@
 
     'met.edu.title': 'Education',
     'met.edu.1k': '2019 to 2026',
-    'met.edu.1': 'Architecture, Urbanism and Design · FAU USP, São Paulo',
+    'met.edu.1': 'Bachelor of Architecture and Urbanism · FAU USP, São Paulo',
+    'met.edu.tfg': 'Graduation project: Cuco Calendar',
     'met.edu.2k': '2024 to 2025',
     'met.edu.2': 'Design exchange · CIDI UNAM, Mexico City',
     'met.edu.3k': '2014 to 2016',
@@ -548,7 +534,7 @@
     'met.lang.es': 'Spanish', 'met.lang.esv': 'Fluent',
 
     'met.recog.title': 'Recognition and participation',
-    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: winner in the service and experience design subcategory',
+    'met.recog.usp': 'USP Entrepreneurship Award: 3rd place with Cuco Calendar, in the undergraduate category',    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: winner in the service and experience design subcategory',
     'met.recog.2': 'Service Design Network: Young Talent Board, remote participation',
     'met.recog.3': 'ARQUISUR: gathering and developing data on São Paulo',
     'met.recog.4': 'Instructor of the beginners Archicad course at FAU USP',
@@ -582,7 +568,7 @@
 
     'hero.eyebrow': 'Diseñadora de producto y de servicio · Campinas, Brasil',
     'hero.lead':
-      'Diseñadora que crea experiencias digitales accesibles y centradas en el ser humano. Lideré proyectos, desarrollé productos desde cero y comuniqué ideas entre equipos multidisciplinarios.',
+      'Arquitecta y urbanista de formación por la FAU USP, diseñadora de profesión. Creo experiencias digitales accesibles y centradas en el ser humano. Lideré proyectos, desarrollé productos desde cero y comuniqué ideas entre equipos multidisciplinarios.',
     'hero.ctaPrimary': 'Ver los proyectos',
     'hero.ctaSecondary': 'Hablemos',
     'hero.photoAlt': 'Retrato de Tiemy Higa',
@@ -591,10 +577,10 @@
     'stamp.now.v': 'Fundadora, Head of Design y CEO · Serinus Tecnologia',
     'stamp.build.k': 'Construyendo',
     'stamp.build.v': 'Cuco Calendar',
-    'stamp.also.k': 'También',
-    'stamp.also.v': 'Product Owner y Product Designer · Residencia Tecnológica en Salud Digital',
     'stamp.edu.k': 'Formación',
-    'stamp.edu.v': 'Arquitectura, Urbanismo y Diseño · FAU USP',
+    'stamp.edu.v': 'Arquitecta y urbanista · FAU USP, 2026',
+    'stamp.xchg.k': 'Intercambio',
+    'stamp.xchg.v': 'Diseño · CIDI UNAM, Ciudad de México',
     'stamp.lang.k': 'Idiomas',
     'stamp.lang.v': 'Portugués, inglés y español',
 
@@ -602,7 +588,7 @@
     'perfil.p1':
       'Trabajo con experiencias digitales accesibles y centradas en quien las usa. Me interesan la estrategia de producto y los problemas reales: los que aparecen cuando alguien intenta hacer algo simple y no puede.',
     'perfil.p2':
-      'Mi recorrido es de campo. Presidí una empresa junior y fundé su área comercial. Trabajé en customer success y educación en una empresa de software. Abrí mi propia empresa de tecnología, donde soy CEO y Head of Design. También soy Product Owner y Product Designer en una residencia de salud digital.',
+      'Soy arquitecta y urbanista, egresada de la FAU USP, con un año de intercambio en diseño en el CIDI UNAM, en la Ciudad de México. Mi recorrido es de campo. Presidí una empresa junior y fundé su área comercial. Trabajé en customer success y educación en una empresa de software. Abrí mi propia empresa de tecnología, donde soy CEO y Head of Design. En 2026 también fui Product Owner y Product Designer en una residencia de salud digital.',
     'perfil.p3':
       'Estudio cómo el diseño moldea el comportamiento y la percepción. En la práctica eso se vuelve investigación con usuarios, flujos dibujados antes que pantallas, un design system que aguanta el crecimiento del equipo y métricas que dicen si la decisión fue buena.',
     'perfil.doing.title': 'De qué me hago cargo',
@@ -622,11 +608,11 @@
     'traj.1.body':
       'Armé la empresa y el equipo desde cero absoluto. Respondo por la dirección, por las cuentas y por el producto. Formé los equipos de diseño, producto y marketing, y diseño la experiencia y la interfaz de lo que construimos. El primer producto fue Papagaio.Bot. Después de darlo de baja, pivoteamos: hoy Serinus construye Cuco Calendar.',
 
-    'traj.2.when': 'Desde 2026',
+    'traj.2.when': '2026',
     'traj.2.title': 'Product Owner y Product Designer · Residencia Tecnológica en Salud Digital',
     'traj.2.where': 'InovaUSP y Samsung Ocean · híbrido, São Paulo',
     'traj.2.body':
-      'Programa de seis meses para desarrollar soluciones digitales en salud, con inmersión en entornos reales de atención. Estoy en el squad de una aplicación de gestión de la salud familiar, en alianza con FAPESP y el sistema público de salud de Brasil. Me hago cargo del design system y de las entrevistas y pruebas de usabilidad en que se apoya la interfaz.',
+      'Programa de seis meses para desarrollar soluciones digitales en salud, con inmersión en entornos reales de atención. Formé parte del squad de una aplicación de gestión de la salud familiar, en alianza con FAPESP y el sistema público de salud de Brasil. Me hice cargo del design system y de las entrevistas y pruebas de usabilidad en que se apoyó la interfaz.',
 
     'traj.3.when': '2024 a 2025',
     'traj.3.title': 'Intercambio en Diseño · CIDI UNAM',
@@ -655,7 +641,6 @@
     'meta.scope': 'Alcance',
 
     'label.did': 'Qué hice',
-    'label.inside': 'Qué tiene adentro',
     'label.platforms': 'Plataformas',
     'label.problem': 'El problema',
     'label.how': 'Cómo funciona',
@@ -665,8 +650,7 @@
     'label.team': 'Equipo',
     'label.brief': 'El pedido',
     'label.result': 'Resultado',
-    'label.pivot': 'El pivote',
-    'label.building': 'Cómo lo estamos construyendo',
+    'label.research': 'Investigación y usabilidad',
     'label.led': 'Qué lideré',
     'label.designed': 'Qué diseñé',
     'label.ended': 'Cómo terminó',
@@ -678,20 +662,14 @@
     'p1.status': 'En línea',
     'p1.alt': 'Diagrama: varias cuentas de calendario convergen en una sola grilla semanal, con un riel de husos horarios y un enlace de disponibilidad debajo.',
     'p1.lead':
-      'Un agregador de calendarios. Reúne las agendas de las cuentas Google, Microsoft (Outlook) y Apple que la persona elige conectar, y lo muestra todo en una sola pantalla. Es el producto que Serinus construye ahora.',
-    'p1.pivot':
-      'Papagaio.Bot no prosperó. En vez de insistir, lo cerramos y pivoteamos. Cuco nació de esa decisión y de una lección concreta: en el producto anterior pasamos demasiado tiempo construyendo antes de descubrir que vender sería difícil.',
-    'p1.building':
-      'Discovery y construcción ocurren juntos. Cada funcionalidad entra, se prueba con usuarios y se ajusta. Corregimos bugs y refinamos flujos al mismo ritmo en que el producto crece. La pregunta "¿alguien quiere esto?" viene antes de que la pantalla esté lista.',
-    'p1.did.1': 'Experiencia e interfaz del producto, del flujo a la pantalla final',
-    'p1.did.2': 'Identidad visual y design system aplicado a la app y al sitio',
-    'p1.did.3': 'Landing page responsiva y las páginas secundarias',
-    'p1.did.4': 'Contenido de producto: redacción de interfaz y material de difusión',
-    'p1.in.1': 'Crear, editar y mover eventos de cualquier cuenta conectada',
-    'p1.in.2': 'Enlace de agendamiento con horarios libres calculados sobre todas las cuentas',
-    'p1.in.3': 'Varios husos horarios lado a lado',
-    'p1.in.4': 'Mostrar u ocultar cada agenda, incluidas las compartidas',
-    'p1.in.5': 'Cumpleaños con la edad y cobro por Pix',
+      'Una app de calendario y tareas que reúne en una sola pantalla las agendas de Google, Microsoft (Outlook) y Apple, sin cuenta nueva y sin migrar nada. Nació de un problema mío, se volvió mi proyecto final de carrera en la FAU USP y hoy es el producto que construye Serinus.',
+    'p1.research':
+      'Construida con quien la usa, versión a versión: 20 entrevistas, una prueba piloto y 9 sesiones de prueba de usabilidad moderada. En la prueba final se completó el 93,3% de las tareas, y el SUS dentro de la app llegó a 90,2, con 28 respuestas.',
+    'p1.did.1': 'Investigación con usuarios y pruebas de usabilidad',
+    'p1.did.2': 'Experiencia, interfaz y design system de la app',
+    'p1.did.3': 'Identidad visual, sitio y contenido de producto',
+    'p1.case': 'Ver el caso de estudio completo',
+    'p1.recog': '3.er lugar en el Premio USP de Emprendimiento 2026, en la categoría de licenciatura.',
     'p1.platforms': 'web, Windows, macOS, Linux, Android e iOS',
 
     'p2.role': 'Product Owner y Product Designer · Residencia Tecnológica en Salud Digital',
@@ -809,7 +787,8 @@
 
     'met.edu.title': 'Formación',
     'met.edu.1k': '2019 a 2026',
-    'met.edu.1': 'Arquitectura, Urbanismo y Diseño · FAU USP, São Paulo',
+    'met.edu.1': 'Licenciatura en Arquitectura y Urbanismo · FAU USP, São Paulo',
+    'met.edu.tfg': 'Proyecto final: Cuco Calendar',
     'met.edu.2k': '2024 a 2025',
     'met.edu.2': 'Intercambio en Diseño · CIDI UNAM, Ciudad de México',
     'met.edu.3k': '2014 a 2016',
@@ -821,7 +800,7 @@
     'met.lang.es': 'Español', 'met.lang.esv': 'Fluido',
 
     'met.recog.title': 'Reconocimientos y participaciones',
-    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: ganadora en la subcategoría de diseño de servicios y experiencias',
+    'met.recog.usp': 'Premio USP de Emprendimiento: 3.er lugar con Cuco Calendar, en la categoría de licenciatura',    'met.recog.1': 'Premio Nacional de Diseño, Diseña México: ganadora en la subcategoría de diseño de servicios y experiencias',
     'met.recog.2': 'Service Design Network: Young Talent Board, participación remota',
     'met.recog.3': 'ARQUISUR: recolección y desarrollo de datos de São Paulo',
     'met.recog.4': 'Instructora del curso de Archicad para principiantes en la FAU USP',
