@@ -82,6 +82,14 @@
       <span aria-hidden="true">/</span>
       <span aria-current="page">Banoffee</span>
     </nav>
+    <!-- os atalhos das partes da receita: entram na barra quando os do topo
+         saem da tela; a barra some ao descer e volta ao subir -->
+    <nav class="jumps nav__jumps" aria-label="Partes da receita" data-dock>
+      <a href="#compre"><b>01</b><span class="lbl">Compre</span></a>
+      <a href="#vetem"><b>02</b><span class="lbl">Vê se tem</span></a>
+      <a href="#preparo"><b>03</b><span class="lbl">Preparo</span></a>
+      <a href="#montagem"><b>04</b><span class="lbl">Montagem</span></a>
+    </nav>
     <a class="btn btn--sm btn--ghost" href="/receitas/">Todas as receitas</a>
   </div>
   <span class="readbar" aria-hidden="true"></span>
@@ -106,11 +114,11 @@
             Base de bolacha com manteiga, doce de leite, banana e chantilly com canela
             por cima. Do jeito que eu faço.
           </p>
-          <nav class="jumps" aria-label="Pular para">
-            <a href="#compre"><b>01</b>Compre</a>
-            <a href="#vetem"><b>02</b>Vê se tem</a>
-            <a href="#preparo"><b>03</b>Preparo</a>
-            <a href="#montagem"><b>04</b>Montagem</a>
+          <nav class="jumps" aria-label="Pular para" data-jumps>
+            <a href="#compre"><b>01</b><span class="lbl">Compre</span></a>
+            <a href="#vetem"><b>02</b><span class="lbl">Vê se tem</span></a>
+            <a href="#preparo"><b>03</b><span class="lbl">Preparo</span></a>
+            <a href="#montagem"><b>04</b><span class="lbl">Montagem</span></a>
           </nav>
         </div>
 

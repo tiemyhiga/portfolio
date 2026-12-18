@@ -13,8 +13,10 @@
   --crimson-wash: rgba(190, 22, 34, .07);
   --ink: #1e1e1e;
   --ink-strong: #101010;
-  --ink-mid: rgba(30, 30, 30, .62);
-  --ink-soft: rgba(30, 30, 30, .42);
+  /* os dois cinzas de texto passam de 4,5:1 no papel branco e no quente,
+     o mínimo para texto pequeno (antes: .62 e .42, que dava 2,6:1) */
+  --ink-mid: rgba(30, 30, 30, .72);
+  --ink-soft: rgba(30, 30, 30, .64);
   --paper: #ffffff;
   --paper-warm: #f7f5f2;
   --rule: rgba(30, 30, 30, .16);

@@ -120,9 +120,18 @@ a:hover { text-decoration-color: currentColor; }
   -webkit-backdrop-filter: saturate(180%) blur(12px);
   backdrop-filter: saturate(180%) blur(12px);
   border-bottom: 1px solid transparent;
-  transition: border-color .25s ease;
+  transition: border-color .25s ease, transform .35s cubic-bezier(.3, .9, .3, 1);
 }
 .nav.is-stuck { border-bottom-color: var(--rule); }
+/* ao descer, a barra se recolhe e deixa à vista só o fio de leitura (2 px);
+   ao subir, ela volta. Com o foco do teclado dentro dela, fica sempre à vista */
+.nav.is-hidden { transform: translateY(calc(-100% + 2px)); }
+.nav:focus-within { transform: none; }
+/* no computador sobra altura de tela: a barra, com os atalhos, fica sempre
+   fixa. O recolher ao descer vale só para tablet e celular */
+@media (min-width: 1001px) {
+  .nav.is-hidden { transform: none; }
+}
 .nav__in { display: flex; align-items: center; gap: 1.2rem; min-height: var(--nav-h); }
 .nav__brand {
   display: inline-flex; align-items: center; gap: .6rem;
@@ -138,6 +147,24 @@ a:hover { text-decoration-color: currentColor; }
 .crumbs a { color: var(--ink-mid); text-decoration: none; }
 .crumbs a:hover { color: var(--ink-strong); }
 .crumbs [aria-current] { color: var(--ink-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* atalhos da receita dentro da barra: entram no lugar do "Receitas / Banoffee"
+   quando os atalhos do topo saem da tela */
+.nav__in { position: relative; }
+.crumbs { transition: opacity .2s ease; }
+.nav.is-docked .crumbs { opacity: 0; visibility: hidden; }
+.jumps.nav__jumps {
+  position: absolute; left: 50%; top: 50%;
+  flex-wrap: nowrap; white-space: nowrap;
+  transform: translate(-50%, -50%) translateY(6px);
+  opacity: 0; visibility: hidden; pointer-events: none;
+  transition: opacity .25s ease, transform .3s ease, visibility 0s linear .3s;
+}
+.nav.is-docked .nav__jumps {
+  opacity: 1; visibility: visible; pointer-events: auto;
+  transform: translate(-50%, -50%);
+  transition: opacity .25s ease, transform .3s ease, visibility 0s;
+}
 
 /* fio de leitura: quanto da receita já foi */
 .readbar { position: absolute; left: 0; bottom: -1px; height: 2px; width: 100%; background: var(--crimson-solid); transform-origin: 0 50%; transform: scaleX(var(--read, 0)); }
@@ -200,6 +227,14 @@ a:hover { text-decoration-color: currentColor; }
   width: 1.55rem; height: 1.55rem; border-radius: 50%;
   background: var(--crimson-solid); color: var(--on-crimson);
   font-size: .68rem; font-weight: 600; font-variant-numeric: tabular-nums;
+}
+.jumps .lbl { display: inline-block; white-space: nowrap; }
+.jumps a { background: var(--paper); }
+/* a parte em que a pessoa está: contorno carmim e o fundo enchendo como uma
+   barrinha de progresso conforme ela lê (--p vai de 0 a 1, no receitas.js) */
+.jumps a[aria-current="true"] {
+  border-color: var(--crimson);
+  background: linear-gradient(90deg, rgba(190, 22, 34, .14) calc(var(--p, 0) * 100%), var(--paper) 0);
 }
 
 .rhero__art { margin: 0; position: relative; }
@@ -610,6 +645,24 @@ a:hover { text-decoration-color: currentColor; }
 .how p { margin: 0; font-size: var(--t-small); color: var(--ink-mid); }
 
 /* ───────────────────────────────────────────────────────────── quebras ── */
+
+/* em tela menor, os atalhos da barra viram só os números, e o da parte atual
+   se abre e mostra o nome. Conforme a leitura avança, um fecha e o próximo abre */
+@media (max-width: 1000px) {
+  .nav__jumps { gap: .3rem; }
+  .nav__jumps a { gap: 0; padding: .3rem; }
+  .nav__jumps .lbl {
+    max-width: 0; opacity: 0; overflow: hidden; vertical-align: middle;
+    transition: max-width .35s ease, opacity .2s ease, margin .35s ease;
+  }
+  .nav__jumps a[aria-current="true"] { padding-right: .75rem; }
+  .nav__jumps a[aria-current="true"] .lbl { max-width: 8.5em; opacity: 1; margin-left: .4rem; }
+}
+
+/* no celular, com os atalhos na barra, fica só a marca de canto, sem o nome */
+@media (max-width: 640px) {
+  .nav.is-docked .nav__brand > span:last-child { display: none; }
+}
 
 @media (max-width: 960px) {
   .prep { grid-template-columns: minmax(0, 1fr); }

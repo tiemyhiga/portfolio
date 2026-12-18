@@ -104,10 +104,76 @@
         readbar.style.setProperty('--read', max > 0 ? Math.min(1, window.scrollY / max).toFixed(4) : '0');
       }
       updateBuild();
+      updateDock();
     });
   }
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll);
+
+  /* ------------------------------------ atalhos da receita fixos na barra
+   * Os atalhos do topo (01 a 04) têm uma cópia dentro da barra fixa, que
+   * entra quando os do topo saem da tela. Ao descer, a barra se recolhe e
+   * deixa só o fio de leitura; ao subir, volta. O atalho da parte em que a
+   * pessoa está fica marcado e vai enchendo conforme ela lê.             */
+
+  var dock = document.querySelector('[data-dock]');
+  var heroJumps = document.querySelector('[data-jumps]');
+  var jumpLinks = Array.prototype.slice.call(document.querySelectorAll('.jumps a[href^="#"]'));
+  var PARTS = ['compre', 'vetem', 'preparo', 'montagem'];
+  var navHidden = false;
+  var lastY = window.scrollY;
+
+  function setNavHidden(on) {
+    if (on === navHidden) return;
+    navHidden = on;
+    nav.classList.toggle('is-hidden', on);
+  }
+
+  function updateDock() {
+    if (!dock || !nav) return;
+
+    var docked = !heroJumps || heroJumps.getBoundingClientRect().bottom < (nav.offsetHeight || 66);
+    nav.classList.toggle('is-docked', docked);
+
+    // só se recolhe depois que os atalhos já estão na barra; pequenos
+    // trancos de rolagem (menos de 8 px) não contam
+    var y = window.scrollY;
+    if (!docked) {
+      setNavHidden(false);
+      lastY = y;
+    } else if (Math.abs(y - lastY) > 8) {
+      setNavHidden(y > lastY);
+      lastY = y;
+    }
+
+    // a parte atual é a que passa pela linha a 30 % da altura da tela
+    var ref = window.innerHeight * 0.3;
+    var prep = document.getElementById('preparo');
+    var current = null;
+    var progress = 0;
+    for (var i = 0; i < PARTS.length; i++) {
+      var el = document.getElementById(PARTS[i]);
+      if (!el) continue;
+      var start = el.getBoundingClientRect().top;
+      var next = i + 1 < PARTS.length ? document.getElementById(PARTS[i + 1]) : null;
+      // a montagem fica dentro da seção do preparo e termina com ela
+      var end = next ? next.getBoundingClientRect().top : (prep ? prep.getBoundingClientRect().bottom : start);
+      if (start <= ref && ref < end) {
+        current = PARTS[i];
+        progress = (ref - start) / Math.max(1, end - start);
+      }
+    }
+
+    jumpLinks.forEach(function (a) {
+      if (a.getAttribute('href').slice(1) === current) {
+        a.setAttribute('aria-current', 'true');
+        a.style.setProperty('--p', progress.toFixed(3));
+      } else if (a.hasAttribute('aria-current')) {
+        a.removeAttribute('aria-current');
+        a.style.removeProperty('--p');
+      }
+    });
+  }
 
   /* ------------------------------------------------------ revelação ao rolar */
 
