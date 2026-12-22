@@ -47,7 +47,12 @@
   --f-metal: #d9dde0;
 
   --font: 'Jost', 'Futura', 'Century Gothic', 'Avenir Next', system-ui, sans-serif;
-  --hand: 'Caveat', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  --hand: 'Fonte-Tiemy', 'Segoe Print', 'Bradley Hand', 'Comic Sans MS', cursive;
+  /* a letra dela é mais larga e tem hastes mais altas que a Caveat de antes:
+     a 90% do corpo, as anotações ficam com um tamanho próximo do que tinham.
+     Toda anotação precisa de letter-spacing: 0, senão o navegador desliga
+     as emendas do t e do f. */
+  --hand-k: .9;
 
   --t-display: clamp(3.6rem, 11vw, 8.6rem);
   --t-h2: clamp(1.9rem, 4.2vw, 3rem);
@@ -62,6 +67,15 @@
   --gutter: clamp(20px, 5vw, 56px);
   --corner: clamp(20px, 3.4vw, 34px);
   --nav-h: 66px;
+}
+
+/* a letra da Tiemy: a Fonte-Tiemy, feita da escrita dela. Só o Bold vem para
+   cá, porque é o peso das anotações (o traço dele tem a grossura da caneta
+   que a página usava antes). O arquivo também é pré-carregado no HTML. */
+@font-face {
+  font-family: 'Fonte-Tiemy';
+  src: url('../fonts/Fonte-Tiemy-Bold.woff2') format('woff2');
+  font-weight: 700; font-style: normal; font-display: swap;
 }
 
 /* ─────────────────────────────────────────────────────────────── reset ── */
@@ -107,9 +121,10 @@ a:hover { text-decoration-color: currentColor; }
 
 /* anotação à mão: a voz da Tiemy na margem da prancha */
 .hand {
-  font-family: var(--hand); font-weight: 600;
-  font-size: var(--t-hand); line-height: 1.05;
+  font-family: var(--hand); font-weight: 700;
+  font-size: calc(var(--t-hand) * var(--hand-k)); line-height: 1.05;
   color: var(--crimson); letter-spacing: 0;
+  text-wrap: balance;
 }
 
 /* ────────────────────────────────────────────────────────────── barra ── */
@@ -281,7 +296,7 @@ a:hover { text-decoration-color: currentColor; }
 .check:hover .check__icon { transform: rotate(-6deg) scale(1.06); }
 .check__name { display: block; font-weight: 500; font-size: 1.04rem; line-height: 1.25; color: var(--ink-strong); margin: .35rem 0 .3rem; }
 .check__note { display: block; font-size: var(--t-small); font-weight: 300; line-height: 1.45; color: var(--ink-mid); }
-.check__hand { display: inline-block; margin-top: .35rem; font-size: 1.35rem; transform: rotate(-2deg); }
+.check__hand { display: inline-block; margin-top: .35rem; font-size: calc(1.35rem * var(--hand-k)); transform: rotate(-2deg); }
 .check__box {
   position: absolute; right: 1rem; top: 1.15rem;
   width: 22px; height: 22px; border: 1.5px solid var(--ink-soft); border-radius: 2px;
@@ -318,7 +333,7 @@ a:hover { text-decoration-color: currentColor; }
   letter-spacing: .1em; text-transform: uppercase; fill: var(--ink-mid);
 }
 .d-num { font-family: var(--font); font-size: 12px; font-weight: 600; letter-spacing: .08em; fill: var(--crimson); }
-.d-hand { font-family: var(--hand); font-weight: 600; font-size: 22px; fill: var(--crimson); }
+.d-hand { font-family: var(--hand); font-weight: 700; font-size: calc(22px * var(--hand-k)); letter-spacing: 0; fill: var(--crimson); }
 .d-mid { text-anchor: middle; }
 .d-end { text-anchor: end; }
 
@@ -382,7 +397,7 @@ a:hover { text-decoration-color: currentColor; }
   background: rgba(190, 22, 34, .2);
 }
 .meme__pic img { display: block; width: 100%; height: auto; }
-.quote p { margin: 0; font-family: var(--hand); font-weight: 600; font-size: clamp(1.9rem, 3.6vw, 2.5rem); line-height: 1.02; color: var(--crimson); }
+.quote p { margin: 0; font-family: var(--hand); font-weight: 700; font-size: calc(clamp(1.9rem, 3.6vw, 2.5rem) * var(--hand-k)); line-height: 1.02; letter-spacing: 0; color: var(--crimson); text-wrap: balance; }
 
 .warn {
   display: grid; grid-template-columns: auto minmax(0, 1fr); gap: .8rem; align-items: start;
@@ -558,7 +573,7 @@ a:hover { text-decoration-color: currentColor; }
 .way { background: var(--paper); padding: 1.1rem 1.2rem 1.25rem; }
 .way__k { display: block; font-size: var(--t-label); font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--crimson); margin-bottom: .45rem; }
 .way p { margin: 0; font-size: var(--t-small); }
-.way .hand { display: block; margin-top: .4rem; font-size: 1.5rem; }
+.way .hand { display: block; margin-top: .4rem; font-size: calc(1.5rem * var(--hand-k)); }
 
 /* ─────────────────────────────────── a forma que vai se montando ao lado ── */
 
@@ -591,7 +606,7 @@ a:hover { text-decoration-color: currentColor; }
 /* ──────────────────────────────────────────────────────────── final ── */
 
 .end { text-align: center; }
-.end__hand { font-size: clamp(2.4rem, 6vw, 3.6rem); display: block; transform: rotate(-3deg); margin-bottom: .8rem; }
+.end__hand { font-size: calc(clamp(2.4rem, 6vw, 3.6rem) * var(--hand-k)); display: block; transform: rotate(-3deg); margin-bottom: .8rem; }
 .end p { max-width: 46ch; margin-inline: auto; color: var(--ink-mid); }
 .end__btns { display: flex; flex-wrap: wrap; justify-content: center; gap: .7rem; margin-top: 1.6rem; }
 
@@ -622,14 +637,14 @@ a:hover { text-decoration-color: currentColor; }
 .rcard__art svg { display: block; width: 100%; height: auto; }
 .rcard h3 { font-size: clamp(1.8rem, 3.4vw, 2.4rem); font-weight: 700; letter-spacing: -.03em; color: var(--ink-strong); margin-bottom: .35rem; }
 .rcard p { font-size: var(--t-small); color: var(--ink-mid); margin-bottom: 1rem; }
-.rcard .hand { position: absolute; right: 1.2rem; top: 3.2rem; transform: rotate(-6deg); font-size: 1.6rem; }
+.rcard .hand { position: absolute; right: 1.2rem; top: 3.2rem; transform: rotate(-6deg); font-size: calc(1.6rem * var(--hand-k)); }
 .rcard__go { margin-top: auto; font-size: var(--t-small); font-weight: 500; color: var(--crimson-ink); }
 /* a seta vem da fonte do sistema: a Jost não tem →, e a Futura instalada em
    alguns computadores, que vem logo depois na lista, desenha esse caractere em branco */
 .seta { font-family: system-ui, 'Segoe UI', Roboto, Arial, sans-serif; }
 .rcard--soon { border-style: dashed; border-color: var(--ink-soft); display: grid; place-items: center; text-align: center; min-height: 300px; }
 .rcard--soon:hover { transform: none; box-shadow: none; }
-.rcard--soon .hand { position: static; display: block; transform: rotate(-3deg); font-size: 2rem; color: var(--ink-soft); }
+.rcard--soon .hand { position: static; display: block; transform: rotate(-3deg); font-size: calc(2rem * var(--hand-k)); color: var(--ink-soft); }
 .rcard--soon svg { display: block; width: 120px; height: auto; margin: 0 auto .6rem; }
 
 .how { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
@@ -726,11 +741,11 @@ a:hover { text-decoration-color: currentColor; }
   .checks--tools .check { grid-template-columns: 1fr; padding-right: 2.6rem; }
   .checks--tools .check__icon { width: 56px; height: 56px; }
   .timer { grid-template-columns: minmax(0, 1fr); justify-items: start; }
-  .rhero__note { font-size: 1.35rem; }
+  .rhero__note { font-size: calc(1.35rem * var(--hand-k)); }
   .meme { grid-template-columns: minmax(0, 1fr); }
   .meme__pic { width: min(240px, 78%); justify-self: center; }
   .whip__head { flex-wrap: wrap; gap: .1rem 1rem; }
-  .whip__head .hand { font-size: 1.4rem; }
+  .whip__head .hand { font-size: calc(1.4rem * var(--hand-k)); }
   .whip__scale { font-size: .66rem; letter-spacing: .05em; }
 }
 
